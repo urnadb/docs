@@ -13,6 +13,12 @@ UrnaDB 数据库的对外服务层基于 HTTP 协议，因此客户端与服务�
 > [!IMPORTANT]
 > 在设计 UrnaDB 数据库架构时，我已经充分考虑到这一问题，选择基于 HTTP 协议进行数据交换的原因主要有以下几点：首先 HTTP 协议是当前最广泛使用的网络应用层协议，天生支持分布式网络请求处理。任何支持 HTTP 协议的应用程序都可以作为客户端参与通信，目前 HTTP 协议已经发展到 HTTP/2.0 版本，带来了许多性能优化，如多路复用、头部压缩等，进一步提升了效率，此外基于 TLS 协议的 HTTPS 连接可以保障数据传输的安全性，确保网络通信的隐私和完整性。
 
+
+通过 SSL Proxy 实现安全访问 UrnaDB 数据库的架构如下：
+
+<img src="/images/ssl-proxy.png" alt="urnadb-proxy" width="100%" />
+
+
 UrnaDB 内置的 HTTP Server 当前不支持基于 TLS 的 HTTPS 协议，计划在后续版本中添加此功能，目前的 TLS 解决方案是通过 Nginx 反向代理来提供 HTTPS 协议层的保护，具体配置如下：
 
 ```nginx
