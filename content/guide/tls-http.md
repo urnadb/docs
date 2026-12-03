@@ -53,4 +53,4 @@ server {
 ```
 
 > [!TIP]
-> 理论上任何支持反向代理和 TLS/TCP 网络协议的软件都可以作为 UrnaDB 的安全代理层，例如通用的 TLS/SSL 隧道工具 [Stunnel](https://www.stunnel.org) ，Stunnel 可以为任意基于 TCP 的客户端和服务器程序提供加密通信功能，因此 Stunnel 也可以充当 UrnaDB 的 HTTP 通信协议安全代理层。要启用 TLS/HTTPS 网络通信，必须先配置 TLS（Transport Layer Security）安全数字证书。TLS 证书基于计算机密码学原理，这里不作详细展开，如需申请 TLS 证书，可以使用 [ACME.sh](https://www.acme.sh) 脚本工具进行申请和配置。
+> 理论上任何支持反向代理和 TLS/TCP 网络协议的软件都可以作为 UrnaDB 的安全代理层，例如通用的 TLS/SSL 隧道工具 [Stunnel](https://www.stunnel.org) ，Stunnel 可以为任意基于 TCP 的客户端和服务器程序提供加密通信功能，因此 Stunnel 也可以充当 UrnaDB 的 HTTP 通信协议安全代理层。要启用 TLS/HTTPS 网络通信，必须先配置 TLS（Transport Layer Security）安全数字证书，TLS 证书基于计算机密码学原理，这里不作详细展开，如需申请 TLS 证书，可以使用 [ACME.sh](https://www.acme.sh) 脚本工具进行申请和配置。
