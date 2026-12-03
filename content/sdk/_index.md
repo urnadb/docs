@@ -11,7 +11,7 @@ weight: 3
 
 下面是 UrnaDB 各语言 SDK 的整体架构设计图：
 
-<img src="/images/sdk.png" alt="urnadb-sdk" width="100%" />
+<img src="/images/urnadb-sdk.png" alt="urnadb-sdk" width="100%" />
 
 > [!WARNING]
 > 目前 UrnaDB 各语言的 SDK 均处于技术预览阶段，部分功能尚未完整实现，UrnaDB 服务端支持数据过期机制，但当前技术预览版本的 SDK 尚未提供相关功能的 API 支持。此外部分 API 的设计仍有进一步优化的空间，随着 UrnaDB 服务端的持续迭代，SDK 也将根据服务端功能的演进和实际使用需求，逐步完善现有 API 设计，并补充相应的功能接口。
