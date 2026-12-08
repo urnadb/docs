@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker>
+  </defs>
+  <rect width="1600" height="900" fill="#fafbfc"/>
+  <rect x="0" y="0" width="18" height="900" fill="#1d4ed8"/>
+  <text x="78" y="80" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="37" font-weight="700" fill="#142033">Claim 分布式锁架构</text>
+  <text x="80" y="119" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="18" fill="#536174">UrnaDB JavaScript SDK · Claim 命名空间</text>
+  <line x1="78" y1="147" x2="1522" y2="147" stroke="#d9e0e8" stroke-width="2"/>
+
+  <text x="80" y="202" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" fill="#607086">01 / 应用客户端</text>
+  <text x="700" y="202" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" fill="#607086">02 / 数据库服务端</text>
+  <text x="1270" y="202" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" fill="#607086">03 / 业务资源</text>
+
+  <!-- The access route stays above the lock service; it belongs to the client. -->
+  <path d="M320 270V230H1380V270" fill="none" stroke="#14805e" stroke-width="3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+  <rect x="860" y="210" width="222" height="34" fill="#fafbfc"/>
+  <text x="872" y="233" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="600" fill="#137654">持锁后访问共享资源</text>
+
+  <rect x="80" y="270" width="460" height="200" rx="5" fill="#fff" stroke="#bbc9d9" stroke-width="2"/>
+  <rect x="80" y="270" width="8" height="200" fill="#1d4ed8"/>
+  <text x="111" y="313" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" fill="#142033">客户端 A</text>
+  <text x="111" y="347" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" fill="#536174">成功持有 user.profile 锁</text>
+  <line x1="110" y1="367" x2="510" y2="367" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="111" y="402" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="18" fill="#263b55">Claim SDK · 租期 30 秒</text>
+  <text x="111" y="434" font-family="Menlo, monospace" font-size="16" fill="#376094">acquire() → using() / extend() / release()</text>
+
+  <rect x="80" y="510" width="460" height="180" rx="5" fill="#fff" stroke="#bbc9d9" stroke-width="2"/>
+  <rect x="80" y="510" width="8" height="180" fill="#e46b34"/>
+  <text x="111" y="553" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" fill="#142033">客户端 B</text>
+  <text x="111" y="586" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" fill="#536174">竞争同名锁</text>
+  <line x1="110" y1="605" x2="510" y2="605" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="111" y="644" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="18" fill="#263b55">Claim SDK</text>
+  <text x="111" y="674" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" fill="#9b4d2a">A 持锁时，B 申请失败并抛出异常</text>
+
+  <rect x="700" y="270" width="480" height="420" rx="5" fill="#fff" stroke="#bbc9d9" stroke-width="2"/>
+  <rect x="700" y="270" width="480" height="74" fill="#142c4e"/>
+  <text x="730" y="315" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="700" fill="#fff">Claim 命名空间</text>
+  <text x="730" y="384" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="18" fill="#344860">协调锁的申请、续租与释放</text>
+  <line x1="730" y1="407" x2="1150" y2="407" stroke="#dce5ed" stroke-width="2"/>
+  <text x="730" y="448" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" fill="#536174">服务端锁状态</text>
+  <rect x="730" y="467" width="420" height="113" rx="3" fill="#edf4ff"/>
+  <text x="753" y="502" font-family="Menlo, monospace" font-size="18" fill="#183f7e">name: user.profile</text>
+  <text x="753" y="537" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="18" fill="#183f7e">当前持有者：客户端 A</text>
+  <text x="753" y="565" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="18" fill="#183f7e">有效期：30 秒</text>
+  <line x1="730" y1="603" x2="1150" y2="603" stroke="#dce5ed" stroke-width="2"/>
+  <text x="730" y="641" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="18" fill="#263b55">到期自动释放 · 客户端可主动 release()</text>
+
+  <rect x="1270" y="270" width="252" height="200" rx="5" fill="#fff" stroke="#a9d8c6" stroke-width="2"/>
+  <rect x="1270" y="270" width="8" height="200" fill="#14805e"/>
+  <text x="1301" y="314" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" fill="#142033">共享资源</text>
+  <text x="1301" y="353" font-family="Menlo, monospace" font-size="17" fill="#376b58">user.profile</text>
+  <line x1="1300" y1="375" x2="1492" y2="375" stroke="#d6e7df" stroke-width="2"/>
+  <text x="1301" y="410" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="18" fill="#245944">edit() → save()</text>
+  <text x="1301" y="440" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536174">仅持锁期间执行</text>
+
+  <line x1="540" y1="331" x2="700" y2="331" stroke="#1d4ed8" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="565" y="318" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#1d4ed8">申请 / 续租</text>
+  <line x1="700" y1="425" x2="540" y2="425" stroke="#14805e" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="594" y="412" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#14805e">授予锁</text>
+  <line x1="540" y1="551" x2="700" y2="551" stroke="#1d4ed8" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="582" y="538" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#1d4ed8">申请同名锁</text>
+  <line x1="700" y1="645" x2="540" y2="645" stroke="#e46b34" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="594" y="632" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#b34b1f">申请失败</text>
+
+  <rect x="80" y="757" width="1442" height="90" rx="5" fill="#edf2f7"/>
+  <rect x="80" y="757" width="8" height="90" fill="#7790ac"/>
+  <text x="111" y="793" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700" fill="#263b55">锁生命周期</text>
+  <text x="111" y="824" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="18" fill="#42546c">申请成功 → 执行业务 → 按需 extend() → release()；租期届满时服务端自动释放。</text>
+</svg>

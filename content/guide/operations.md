@@ -6,7 +6,7 @@ next: guide/transaction
 weight: 7
 ---
 
-UrnaDB 内部提供了多种数据结构抽象，例如 Table 、Document 、 Variant 、Lock 类型，这些数据类型对应着常见的业务代码所需使用的数据结构。后续的文档统一称之为 NameSpace 命名空间，同一命名空间中存储都是同一类型的数据模型的数据，了解不同命名空间的数据模型及其特性，有助于开发者根据业务需求选择最合适的数据模型，从而高效实现上层业务功能。
+UrnaDB 内部提供了多种数据结构抽象，例如 Table 、Document 、 Variant 、Claim 类型，这些数据类型对应着常见的业务代码所需使用的数据结构。后续的文档统一称之为 NameSpace 命名空间，同一命名空间中存储都是同一类型的数据模型的数据，了解不同命名空间的数据模型及其特性，有助于开发者根据业务需求选择最合适的数据模型，从而高效实现上层业务功能。
 
 > [!IMPORTANT]
 > 客户端与 UrnaDB 服务端之间的数据交互通过 **PQL** 协议，PQL（Patch Query Language）是一种基于 HTTP + JSON 的数据操作与查询协议，为客户端与服务器之间的结构化数据交换提供了统一、简单且可扩展的接口，任何能够发起 HTTP 请求的软件都可以作为 PQL 客户端；以下内容将介绍如何使用 PQL API 与服务器进行数据交换示例。
@@ -457,12 +457,12 @@ HTTP 会响应返回 JSON 格式的内容如下：
 ```
 
 
-## 🔐 Lock 命名空间
+## 🔐 Claim 命名空间
 
 > [!TIP]
-> **Lock** 命名空间是一个分布式租期锁服务，用于在分布式环境中协调多个客户端对共享资源的访问，能实现类似于基于 Redis 和 ETCD 分布式锁服务的功能。**Lock** 命名空间特别适用于需要确保数据一致性的场景，如分布式任务调度、资源分配、配置更新等操作，为分布式应用提供了可靠的同步机制。
+> **Claim** 命名空间是一个分布式租期锁服务，用于在分布式环境中协调多个客户端对共享资源的访问，能实现类似于基于 Redis 和 ETCD 分布式锁服务的功能。**Claim** 命名空间特别适用于需要确保数据一致性的场景，如分布式任务调度、资源分配、配置更新等操作，为分布式应用提供了可靠的同步机制。
 
-Lock 提供的它提供了以下核心功能：
+Claim 提供了以下核心功能：
 
 1. **互斥锁定**：确保同一时间只有一个客户端能够获取特定的锁。
 2. **自动过期**：支持设置锁的超时时间，防止死锁情况。
@@ -471,10 +471,10 @@ Lock 提供的它提供了以下核心功能：
 5. **锁状态查询**：可以查询锁的当前状态和持有者信息。
 
 
-在 Lock 命名空间中创建一个名为 **orders** 的分布式租期锁，锁的名称通常对应需要保护的资源标识符，这样可以通过锁名直接关联到具体的业务资源。通过 **orders** 这个锁名，可以方便地查询锁的当前状态、持有者信息以及剩余租期时间，实现对订单相关操作的分布式同步控制，示例如下：
+在 Claim 命名空间中创建一个名为 **orders** 的分布式租期锁，锁的名称通常对应需要保护的资源标识符，这样可以通过锁名直接关联到具体的业务资源。通过 **orders** 这个锁名，可以方便地查询锁的当前状态、持有者信息以及剩余租期时间，实现对订单相关操作的分布式同步控制，示例如下：
 
 ```bash
-curl -X PUT "http://192.168.101.252:2668/locks/orders" -v \
+curl -X PUT "http://192.168.101.252:2668/claims/orders" -v \
   -H "Auth-Token: yv2PH82JXfm2UpScAQK37iJVI" \
   -H "Content-Type: application/json" \
   -d '{
@@ -487,7 +487,7 @@ curl -X PUT "http://192.168.101.252:2668/locks/orders" -v \
 ```json
 {
     "status": "success",
-    "message": "lock created successfully",
+    "message": "claim created successfully",
     "data": {
         "token": "01KBCNZY9C5XM8YDT835SHW4GN"
     }
@@ -497,7 +497,7 @@ curl -X PUT "http://192.168.101.252:2668/locks/orders" -v \
 当上锁成功后客户端可以安全地执行资源相关的业务操作，在有效租期内，客户端对资源的独占访问是受保护的。但在实际业务场景中客户端的操作时间可能超出预期的锁租期，为了防止锁自动过期导致其他客户端意外获取锁，当客户端需要延长持锁时间时，应主动对锁进行续租操作，确保在业务完成前始终保持对资源的独占控制，示例如下：
 
 ```bash
-curl -X PATCH "http://192.168.101.252:2668/locks/orders" \
+curl -X PATCH "http://192.168.101.252:2668/claims/orders" \
   -H "Auth-Token: yv2PH82JXfm2UpScAQK37iJVI" \
   -H "Content-Type: application/json" \
   -d '{
@@ -521,7 +521,7 @@ curl -X PATCH "http://192.168.101.252:2668/locks/orders" \
 客户端对持有的锁进行提前释放和解锁，解锁时同样需要带有锁对应的 Token 凭证，示例如下：
 
 ```bash
-curl -X DELETE "http://192.168.101.252:2668/locks/orders" \
+curl -X DELETE "http://192.168.101.252:2668/claims/orders" \
   -H "Auth-Token: yv2PH82JXfm2UpScAQK37iJVI" \
   -H "Content-Type: application/json" \
   -d '{
@@ -534,7 +534,7 @@ curl -X DELETE "http://192.168.101.252:2668/locks/orders" \
 ```json
 {
     "status": "success",
-    "message": "lock deleted successfully"
+    "message": "claim deleted successfully"
 }
 ```
 

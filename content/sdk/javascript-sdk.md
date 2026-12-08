@@ -395,6 +395,7 @@ test("should incr a variant", async () => {
 > [!TIP]
 > Claim 命名空间是 UrnaDB 数据库中一种特殊的数据模型，用于存储客户端申请的分布式锁，UrnaDB 数据库服务器端负责维护锁的状态，并协调分布式锁的申请与释放，从而为分布式环境下的并发访问控制提供支持。
 
+<img src="/images/claim-architecture-v2.png" alt="urnadb-sdk-claim" width="100%" />
 
 下面通过一个具体示例，演示如何使用 Claim 命名空间的分布式锁保护共享资源，避免多个客户端同时访问或修改同一资源，代码示例如下：
 
