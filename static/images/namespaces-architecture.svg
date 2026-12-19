@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">UrnaDB 命名空间与数据模型总览</title><desc id="desc">应用通过 SDK 或 HTTP 客户端访问 Table、Document、Variant、Claim，分别处理结构化记录、对象文档、类型值和分布式锁。</desc>
+<defs><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#1d4ed8"/></marker><marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#14805e"/></marker><marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#e46b34"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#fafbfc"/>
+<rect x="0" y="0" width="18" height="900" rx="0" fill="#1d4ed8"/>
+<text x="78" y="80" font-size="37" fill="#142033" font-weight="700">UrnaDB 命名空间与数据模型总览</text>
+<text x="80" y="119" font-size="18" fill="#536174">四类数据空间 · 统一通过 HTTP RESTful API 访问 · 按业务数据形态选择模型</text>
+<line x1="78" y1="147" x2="1522" y2="147" stroke="#dce5ed" stroke-width="2"/>
+<text x="80" y="202" font-size="17" fill="#607086" font-weight="700">01 / 应用接入</text>
+<rect x="80" y="236" width="320" height="126" rx="5" fill="white" stroke="#bbc9d9" stroke-width="2"/>
+<rect x="80" y="236" width="8" height="126" rx="0" fill="#1d4ed8"/>
+<text x="110" y="279" font-size="24" fill="#142033" font-weight="700">业务应用 / SDK</text>
+<text x="110" y="321" font-size="16" fill="#536174">JavaScript · Java · HTTP 客户端</text>
+<rect x="570" y="236" width="952" height="126" rx="5" fill="#142c4e"/>
+<text x="600" y="281" font-size="27" fill="white" font-weight="700">UrnaDB HTTP RESTful API</text>
+<text x="600" y="325" font-size="19" fill="#d9e6f5">服务端按数据模型与空间名称处理请求</text>
+<path d="M400 300H570" fill="none" stroke="#1d4ed8" stroke-width="3" marker-end="url(#blue)"/>
+<text x="415" y="285" font-size="16" fill="#1d4ed8" font-weight="700">请求 / 响应</text>
+<text x="80" y="415" font-size="17" fill="#607086" font-weight="700">02 / 按数据形态选择命名空间</text>
+<path d="M1046 362V439H238M1046 439H1363" fill="none" stroke="#8a9db6" stroke-width="2"/>
+<path d="M238 439V465" stroke="#8a9db6" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+<rect x="80" y="465" width="317" height="240" rx="5" fill="white" stroke="#bbc9d9" stroke-width="2"/>
+<rect x="80" y="465" width="8" height="240" rx="0" fill="#1d4ed8"/>
+<text x="110" y="508" font-size="24" fill="#142033" font-weight="700">Table</text>
+<text x="110" y="543" font-size="20" fill="#263b55" font-weight="700">结构化行记录</text>
+<text x="110" y="582" font-size="18" fill="#376094" font-family="Menlo, monospace">users</text>
+<text x="110" y="614" font-size="16" fill="#536174">name · age · address</text>
+<line x1="110" y1="632" x2="367" y2="632" stroke="#dce5ed" stroke-width="2"/>
+<text x="110" y="661" font-size="16" fill="#263b55">db.tables(name)</text>
+<text x="110" y="689" font-size="16" fill="#263b55">条件增删改查 / 跨表事务</text>
+<path d="M613 439V465" stroke="#8a9db6" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+<rect x="455" y="465" width="317" height="240" rx="5" fill="white" stroke="#bbc9d9" stroke-width="2"/>
+<rect x="455" y="465" width="8" height="240" rx="0" fill="#1d4ed8"/>
+<text x="485" y="508" font-size="24" fill="#142033" font-weight="700">Document</text>
+<text x="485" y="543" font-size="20" fill="#263b55" font-weight="700">具名对象文档</text>
+<text x="485" y="582" font-size="18" fill="#376094" font-family="Menlo, monospace">user.profile</text>
+<text x="485" y="614" font-size="16" fill="#536174">{ name, address: { ... } }</text>
+<line x1="485" y1="632" x2="742" y2="632" stroke="#dce5ed" stroke-width="2"/>
+<text x="485" y="661" font-size="16" fill="#263b55">Document.from()</text>
+<text x="485" y="689" font-size="16" fill="#263b55">db.save() 保存对象</text>
+<path d="M988 439V465" stroke="#8a9db6" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+<rect x="830" y="465" width="317" height="240" rx="5" fill="white" stroke="#bbc9d9" stroke-width="2"/>
+<rect x="830" y="465" width="8" height="240" rx="0" fill="#14805e"/>
+<text x="860" y="508" font-size="24" fill="#142033" font-weight="700">Variant</text>
+<text x="860" y="543" font-size="20" fill="#263b55" font-weight="700">具名类型值</text>
+<text x="860" y="582" font-size="18" fill="#376094" font-family="Menlo, monospace">page.views</text>
+<text x="860" y="614" font-size="16" fill="#536174">Integer: 0 → 5</text>
+<line x1="860" y1="632" x2="1117" y2="632" stroke="#dce5ed" stroke-width="2"/>
+<text x="860" y="661" font-size="16" fill="#263b55">Variant.of() / db.save()</text>
+<text x="860" y="689" font-size="16" fill="#263b55">db.variants() / incr()</text>
+<path d="M1363 439V465" stroke="#8a9db6" stroke-width="2" fill="none" marker-end="url(#blue)"/>
+<rect x="1205" y="465" width="317" height="240" rx="5" fill="white" stroke="#bbc9d9" stroke-width="2"/>
+<rect x="1205" y="465" width="8" height="240" rx="0" fill="#e46b34"/>
+<text x="1235" y="508" font-size="24" fill="#142033" font-weight="700">Claim</text>
+<text x="1235" y="543" font-size="20" fill="#263b55" font-weight="700">分布式锁状态</text>
+<text x="1235" y="582" font-size="18" fill="#376094" font-family="Menlo, monospace">user.profile</text>
+<text x="1235" y="614" font-size="16" fill="#536174">持有者 / 有效期</text>
+<line x1="1235" y1="632" x2="1492" y2="632" stroke="#dce5ed" stroke-width="2"/>
+<text x="1235" y="661" font-size="16" fill="#263b55">acquire() / extend()</text>
+<text x="1235" y="689" font-size="16" fill="#263b55">release() / 到期释放</text>
+<rect x="80" y="757" width="1442" height="90" rx="5" fill="#edf2f7"/>
+<rect x="80" y="757" width="8" height="90" rx="0" fill="#7790ac"/>
+<text x="111" y="793" font-size="18" fill="#263b55" font-weight="700">使用入口</text>
+<text x="111" y="824" font-size="18" fill="#42546c">Table 使用专属 API；Document 与 Variant 通过 db.save() 保存；Claim 负责锁协调，持锁客户端执行资源访问。</text>
+</g></svg>

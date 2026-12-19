@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Document 对象文档数据空间架构</title><desc id="desc">Document 在客户端构建与处理对象，经 db.save 保存为具名文档；可一次保存多个文档并检查各自状态。</desc>
+<defs><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#1d4ed8"/></marker><marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#14805e"/></marker><marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#e46b34"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#fafbfc"/>
+<rect x="0" y="0" width="18" height="900" rx="0" fill="#1d4ed8"/>
+<text x="78" y="80" font-size="37" fill="#142033" font-weight="700">Document 对象文档数据空间架构</text>
+<text x="80" y="119" font-size="18" fill="#536174">UrnaDB JavaScript SDK · Document.from() · 对象映射与文档持久化</text>
+<line x1="78" y1="147" x2="1522" y2="147" stroke="#dce5ed" stroke-width="2"/>
+<text x="80" y="202" font-size="17" fill="#607086" font-weight="700">01 / 应用客户端</text>
+<text x="650" y="202" font-size="17" fill="#607086" font-weight="700">02 / 数据库服务端</text>
+<text x="1220" y="202" font-size="17" fill="#607086" font-weight="700">03 / Document 数据空间</text>
+<rect x="80" y="250" width="420" height="455" rx="5" fill="white" stroke="#bbc9d9" stroke-width="2"/>
+<rect x="80" y="250" width="8" height="455" rx="0" fill="#1d4ed8"/>
+<text x="110" y="293" font-size="24" fill="#142033" font-weight="700">Document 对象</text>
+<text x="110" y="336" font-size="18" fill="#376094" font-family="Menlo, monospace">Document.from(&quot;user.profile&quot;,</text>
+<text x="110" y="369" font-size="17" fill="#376094" font-family="Menlo, monospace">  { name: &quot;Leon Ding&quot;, age: 26 })</text>
+<line x1="110" y1="395" x2="470" y2="395" stroke="#dce5ed" stroke-width="2"/>
+<text x="110" y="436" font-size="19" fill="#263b55" font-weight="700">客户端对象操作</text>
+<text x="110" y="477" font-size="18" fill="#263b55">merge()   合并 / 更新字段</text>
+<text x="110" y="515" font-size="18" fill="#263b55">search()  查询嵌套字段</text>
+<text x="110" y="553" font-size="18" fill="#263b55">has()     检查字段存在</text>
+<text x="110" y="591" font-size="18" fill="#263b55">build()   获取构建后的数据</text>
+<rect x="110" y="624" width="360" height="53" rx="5" fill="#edf4ff"/>
+<text x="130" y="657" font-size="18" fill="#183f7e">对象修改后，通过 db.save() 保存</text>
+<rect x="650" y="250" width="420" height="455" rx="5" fill="white" stroke="#bbc9d9" stroke-width="2"/>
+<rect x="650" y="250" width="420" height="70" rx="0" fill="#142c4e"/>
+<text x="680" y="295" font-size="26" fill="white" font-weight="700">Document 命名空间</text>
+<text x="680" y="363" font-size="20" fill="#263b55">以名称标识一份对象文档</text>
+<rect x="680" y="390" width="360" height="114" rx="5" fill="#edf4ff"/>
+<text x="700" y="429" font-size="21" fill="#183f7e" font-family="Menlo, monospace">db.save(profile)</text>
+<text x="700" y="473" font-size="18" fill="#183f7e">将客户端对象持久化到数据库</text>
+<line x1="680" y1="535" x2="1040" y2="535" stroke="#dce5ed" stroke-width="2"/>
+<text x="680" y="576" font-size="20" fill="#263b55" font-weight="700">支持一次保存多个对象</text>
+<text x="680" y="617" font-size="18" fill="#376094" font-family="Menlo, monospace">db.save(config, settings)</text>
+<text x="680" y="660" font-size="18" fill="#536174">通过返回结果检查各对象保存状态</text>
+<rect x="1220" y="250" width="302" height="260" rx="5" fill="white" stroke="#bbc9d9" stroke-width="2"/>
+<rect x="1220" y="250" width="8" height="260" rx="0" fill="#14805e"/>
+<text x="1250" y="293" font-size="24" fill="#142033" font-weight="700">user.profile</text>
+<text x="1250" y="337" font-size="17" fill="#376b58" font-family="Menlo, monospace">name: &quot;Leon Ding&quot;</text>
+<text x="1250" y="375" font-size="17" fill="#376b58" font-family="Menlo, monospace">age: 26</text>
+<text x="1250" y="413" font-size="17" fill="#376b58" font-family="Menlo, monospace">address: {</text>
+<text x="1250" y="451" font-size="17" fill="#376b58" font-family="Menlo, monospace">  city: &quot;Shanghai&quot;</text>
+<text x="1250" y="484" font-size="17" fill="#376b58" font-family="Menlo, monospace">}</text>
+<rect x="1220" y="552" width="302" height="153" rx="5" fill="white" stroke="#bbc9d9" stroke-width="2"/>
+<rect x="1220" y="552" width="8" height="153" rx="0" fill="#14805e"/>
+<text x="1250" y="595" font-size="24" fill="#142033" font-weight="700">其他具名文档</text>
+<text x="1250" y="635" font-size="19" fill="#376b58" font-family="Menlo, monospace">user.config</text>
+<text x="1250" y="674" font-size="19" fill="#376b58" font-family="Menlo, monospace">user.settings</text>
+<path d="M500 369H650" fill="none" stroke="#1d4ed8" stroke-width="3" marker-end="url(#blue)"/>
+<text x="515" y="354" font-size="16" fill="#1d4ed8" font-weight="700">db.save()</text>
+<path d="M650 584H500" fill="none" stroke="#14805e" stroke-width="3" marker-end="url(#green)"/>
+<text x="515" y="569" font-size="16" fill="#14805e" font-weight="700">保存状态</text>
+<path d="M1070 369H1220" fill="none" stroke="#1d4ed8" stroke-width="3" marker-end="url(#blue)"/>
+<text x="1085" y="354" font-size="16" fill="#1d4ed8" font-weight="700">保存文档</text>
+<path d="M1070 625H1220" fill="none" stroke="#1d4ed8" stroke-width="3" marker-end="url(#blue)"/>
+<text x="1085" y="610" font-size="16" fill="#1d4ed8" font-weight="700">批量保存</text>
+<rect x="80" y="757" width="1442" height="90" rx="5" fill="#edf2f7"/>
+<rect x="80" y="757" width="8" height="90" rx="0" fill="#7790ac"/>
+<text x="111" y="793" font-size="18" fill="#263b55" font-weight="700">对象操作与保存</text>
+<text x="111" y="824" font-size="18" fill="#42546c">Document.from() → merge() / search() / has() → db.save()；支持嵌套对象，字段可通过点分路径访问。</text>
+</g></svg>

@@ -26,7 +26,7 @@
   <meta itemprop="name" content="JavaScript SDK">
   <meta itemprop="description" content="每个编程语言版本的 SDK 都基于对应语言的语言特性进行实现，JavaScript 版本的 SDK 同样如此，完全基于 ES6 标准编写，充分利用 JavaScript 灵活的函数式编程能力。因此 UrnaDB JavaScript SDK 在 API 设计上采用 Lambda 函数式风格，将函数作为一等公民，使 API 更加简洁、灵活，并能够充分发挥 JavaScript 的语言特性，为熟悉 JavaScript 和函数式编程的开发者提供自然、友好的编程体验。
 🚀 快速开始 Tip">
-  <meta itemprop="wordCount" content="1121">
+  <meta itemprop="wordCount" content="1131">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="JavaScript SDK">
   <meta name="twitter:description" content="每个编程语言版本的 SDK 都基于对应语言的语言特性进行实现，JavaScript 版本的 SDK 同样如此，完全基于 ES6 标准编写，充分利用 JavaScript 灵活的函数式编程能力。因此 UrnaDB JavaScript SDK 在 API 设计上采用 Lambda 函数式风格，将函数作为一等公民，使 API 更加简洁、灵活，并能够充分发挥 JavaScript 的语言特性，为熟悉 JavaScript 和函数式编程的开发者提供自然、友好的编程体验。
@@ -292,6 +292,12 @@
             </li>
           <li>
               <a
+                href="#-%e5%91%bd%e5%90%8d%e7%a9%ba%e9%97%b4%e6%80%bb%e8%a7%88"
+                class="hx-flex hx-rounded hx-px-2 hx-py-1.5 hx-text-sm hx-transition-colors [word-break:break-word] hx-cursor-pointer [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] contrast-more:hx-border hx-gap-2 before:hx-opacity-25 before:hx-content-['#'] hx-text-gray-500 hover:hx-bg-gray-100 hover:hx-text-gray-900 dark:hx-text-neutral-400 dark:hover:hx-bg-primary-100/5 dark:hover:hx-text-gray-50 contrast-more:hx-text-gray-900 contrast-more:dark:hx-text-gray-50 contrast-more:hx-border-transparent contrast-more:hover:hx-border-gray-900 contrast-more:dark:hover:hx-border-gray-50"
+              >🗺️ 命名空间总览</a>
+            </li>
+          <li>
+              <a
                 href="#-table-%e5%91%bd%e5%90%8d%e7%a9%ba%e9%97%b4"
                 class="hx-flex hx-rounded hx-px-2 hx-py-1.5 hx-text-sm hx-transition-colors [word-break:break-word] hx-cursor-pointer [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] contrast-more:hx-border hx-gap-2 before:hx-opacity-25 before:hx-content-['#'] hx-text-gray-500 hover:hx-bg-gray-100 hover:hx-text-gray-900 dark:hx-text-neutral-400 dark:hover:hx-bg-primary-100/5 dark:hover:hx-text-gray-50 contrast-more:hx-text-gray-900 contrast-more:dark:hx-text-gray-50 contrast-more:hx-border-transparent contrast-more:hover:hx-border-gray-900 contrast-more:dark:hover:hx-border-gray-50"
               >📈 Table 命名空间</a>
@@ -501,6 +507,10 @@
         </a>
       </li>
       <li class="hx-my-2 hx-scroll-my-6 hx-scroll-py-6">
+        <a class="hx-font-semibold hx-inline-block hx-text-gray-500 hover:hx-text-gray-900 dark:hx-text-gray-400 dark:hover:hx-text-gray-300 contrast-more:hx-text-gray-900 contrast-more:hx-underline contrast-more:dark:hx-text-gray-50 hx-w-full hx-break-words" href="#-%e5%91%bd%e5%90%8d%e7%a9%ba%e9%97%b4%e6%80%bb%e8%a7%88">🗺️ 命名空间总览
+        </a>
+      </li>
+      <li class="hx-my-2 hx-scroll-my-6 hx-scroll-py-6">
         <a class="hx-font-semibold hx-inline-block hx-text-gray-500 hover:hx-text-gray-900 dark:hx-text-gray-400 dark:hover:hx-text-gray-300 contrast-more:hx-text-gray-900 contrast-more:hx-underline contrast-more:dark:hx-text-gray-50 hx-w-full hx-break-words" href="#-table-%e5%91%bd%e5%90%8d%e7%a9%ba%e9%97%b4">📈 Table 命名空间
         </a>
       </li>
@@ -615,6 +625,9 @@
 </div>
 </div>
 <p>开发者在客户端可以通过以上的 API 示例，来获取服务器端数据库的指标数据。</p>
+<h2>🗺️ 命名空间总览<span class="hx-absolute -hx-mt-20" id="-命名空间总览"></span>
+    <a href="#-%e5%91%bd%e5%90%8d%e7%a9%ba%e9%97%b4%e6%80%bb%e8%a7%88" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>UrnaDB 提供 Table、Document、Variant 和 Claim 四类数据模型，分别用于结构化记录、对象文档、类型值和分布式锁。下图展示各模型的用途与 SDK 入口：</p>
+<img src="/images/namespaces-architecture.png" alt="UrnaDB 四类命名空间的数据模型与 SDK 访问入口总览" width="100%" />
 <h2>📈 Table 命名空间<span class="hx-absolute -hx-mt-20" id="-table-命名空间"></span>
     <a href="#-table-%e5%91%bd%e5%90%8d%e7%a9%ba%e9%97%b4" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><div class="hx-overflow-x-auto hx-mt-6 hx-flex hx-flex-col hx-rounded-lg hx-border hx-py-4 hx-px-4 contrast-more:hx-border-current contrast-more:dark:hx-border-current hx-border-green-200 hx-bg-green-100 hx-text-green-900 dark:hx-border-green-200/30 dark:hx-bg-green-900/30 dark:hx-text-green-200">
   <p class="hx-flex hx-items-center hx-font-medium"><svg height=16px class="hx-inline-block hx-align-middle hx-mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>Tip</p>
@@ -623,6 +636,7 @@
     <div class="hx-mt-6 hx-leading-7 first:hx-mt-0"><p>Table 命名空间用于存储结构化数据，其数据组织方式与传统关系型数据库的 Schema 模型最为接近。为了降低开发者的学习和迁移成本，Table 命名空间的 SDK API 采用了与传统关系型数据库 ORM 框架相近的设计，使开发者能够以熟悉的方式完成数据的创建、查询、更新和删除操作。</p></div>
   </div>
 </div>
+<img src="/images/table-architecture.png" alt="Table 数据空间架构：客户端条件操作、服务端事务处理与跨表数据访问" width="100%" />
 <p>下面是一个创建一个名为 <strong>users</strong> 的 Table 命名空间 API 操作示例：</p>
 <div class="hextra-code-block hx-relative hx-mt-6 first:hx-mt-0 hx-group/code">
 
@@ -845,6 +859,7 @@
     <div class="hx-mt-6 hx-leading-7 first:hx-mt-0"><p>Document 命名空间的结构类似 MongoDB 中的 Document 结构，其 Document 通常直接映射编程语言中的 class 的一条记录，OOP 面向对象编程中的对象可以直接映射为 Document 记录，类似于传统关系 SQL 数据库中的一组行记录的抽象 Schema 模型。</p></div>
   </div>
 </div>
+<img src="/images/document-architecture.png" alt="Document 数据空间架构：客户端对象操作、db.save 持久化与具名文档存储" width="100%" />
 <p>下面的示例演示如何创建一个名为 <strong>user.profile</strong> 的 Document 对象，并通过 <code>db.save()</code> 方法将其保存到数据库中，示例代码如下：</p>
 <div class="hextra-code-block hx-relative hx-mt-6 first:hx-mt-0 hx-group/code">
 
@@ -1011,6 +1026,7 @@
     <div class="hx-mt-6 hx-leading-7 first:hx-mt-0"><p>Variant 命名空间用于存储具有动态类型特征的数据，支持 <strong>Integer</strong> 、 <strong>Float</strong> 、<strong>String</strong> 等数据类型，每个 Variant 命名空间的数据类型由首次创建并写入的数据决定，后续写入的数据必须遵循该命名空间已确定的类型。此外 SDK 提供的 Variant 对象还封装了一系列内置方法，例如 <code>incr()</code> 方法，可用于执行数值递增操作，简化数据操作流程。</p></div>
   </div>
 </div>
+<img src="/images/variant-architecture.png" alt="Variant 数据空间架构：首次写入确定类型、获取已有对象与 Integer 增减操作" width="100%" />
 <p>创建一个名为 <strong>page.views</strong> 的 Variant 命名空间，其 <strong>page.views</strong> 里存储的是 Integer 类型，下面是 API 操作示例：</p>
 <div class="hextra-code-block hx-relative hx-mt-6 first:hx-mt-0 hx-group/code">
 

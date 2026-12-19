@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Variant 类型值数据空间架构</title><desc id="desc">Variant 首次持久化确定类型，后续写入遵循原类型；已存在且为 Integer 的空间支持 incr 增减。</desc>
+<defs><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#1d4ed8"/></marker><marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#14805e"/></marker><marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#e46b34"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#fafbfc"/>
+<rect x="0" y="0" width="18" height="900" rx="0" fill="#1d4ed8"/>
+<text x="78" y="80" font-size="37" fill="#142033" font-weight="700">Variant 类型值数据空间架构</text>
+<text x="80" y="119" font-size="18" fill="#536174">UrnaDB JavaScript SDK · db.variants() · 首次写入定型与整数增减</text>
+<line x1="78" y1="147" x2="1522" y2="147" stroke="#dce5ed" stroke-width="2"/>
+<text x="80" y="202" font-size="17" fill="#607086" font-weight="700">01 / 应用客户端</text>
+<text x="650" y="202" font-size="17" fill="#607086" font-weight="700">02 / 数据库服务端</text>
+<text x="1220" y="202" font-size="17" fill="#607086" font-weight="700">03 / Variant 数据空间</text>
+<rect x="80" y="250" width="420" height="190" rx="5" fill="white" stroke="#bbc9d9" stroke-width="2"/>
+<rect x="80" y="250" width="8" height="190" rx="0" fill="#1d4ed8"/>
+<text x="110" y="293" font-size="24" fill="#142033" font-weight="700">首次创建</text>
+<text x="110" y="334" font-size="19" fill="#376094" font-family="Menlo, monospace">Variant.of(&quot;page.views&quot;, 0)</text>
+<text x="110" y="375" font-size="19" fill="#376094" font-family="Menlo, monospace">await db.save(view)</text>
+<text x="110" y="410" font-size="18" fill="#536174">先将初始对象保存到数据库</text>
+<rect x="80" y="480" width="420" height="225" rx="5" fill="white" stroke="#bbc9d9" stroke-width="2"/>
+<rect x="80" y="480" width="8" height="225" rx="0" fill="#1d4ed8"/>
+<text x="110" y="523" font-size="24" fill="#142033" font-weight="700">获取与增减</text>
+<text x="110" y="563" font-size="18" fill="#376094" font-family="Menlo, monospace">await db.variants(&quot;page.views&quot;)</text>
+<text x="110" y="606" font-size="20" fill="#376094" font-family="Menlo, monospace">await view.incr(5)</text>
+<text x="110" y="648" font-size="20" fill="#14805e" font-weight="700">返回新值：5</text>
+<text x="110" y="682" font-size="18" fill="#536174">Integer 支持数值递增与递减</text>
+<rect x="650" y="250" width="420" height="455" rx="5" fill="white" stroke="#bbc9d9" stroke-width="2"/>
+<rect x="650" y="250" width="420" height="70" rx="0" fill="#142c4e"/>
+<text x="680" y="295" font-size="26" fill="white" font-weight="700">Variant 命名空间</text>
+<text x="680" y="363" font-size="21" fill="#263b55" font-weight="700">首次创建并写入时确定类型</text>
+<rect x="680" y="389" width="360" height="106" rx="5" fill="#edf4ff"/>
+<text x="700" y="430" font-size="20" fill="#183f7e" font-family="Menlo, monospace">Integer / Float / String</text>
+<text x="700" y="469" font-size="18" fill="#183f7e">后续写入必须遵循已确定的类型</text>
+<line x1="680" y1="525" x2="1040" y2="525" stroke="#dce5ed" stroke-width="2"/>
+<text x="680" y="567" font-size="21" fill="#263b55" font-weight="700">incr() 使用条件</text>
+<text x="680" y="607" font-size="19" fill="#263b55">① 对应空间已存在于数据库</text>
+<text x="680" y="645" font-size="19" fill="#263b55">② 存储类型为 Integer</text>
+<text x="680" y="680" font-size="17" fill="#b34b1f">未持久化的初始对象不支持 incr()</text>
+<rect x="1220" y="250" width="302" height="240" rx="5" fill="white" stroke="#bbc9d9" stroke-width="2"/>
+<rect x="1220" y="250" width="8" height="240" rx="0" fill="#14805e"/>
+<text x="1250" y="293" font-size="24" fill="#142033" font-weight="700">page.views</text>
+<text x="1250" y="336" font-size="21" fill="#376b58">类型：Integer</text>
+<line x1="1250" y1="358" x2="1492" y2="358" stroke="#dce5ed" stroke-width="2"/>
+<text x="1250" y="414" font-size="35" fill="#14805e" font-family="Menlo, monospace" font-weight="700">0 → 5</text>
+<text x="1250" y="462" font-size="18" fill="#536174">incr(5) 后的新值</text>
+<rect x="1220" y="530" width="302" height="175" rx="5" fill="white" stroke="#bbc9d9" stroke-width="2"/>
+<rect x="1220" y="530" width="8" height="175" rx="0" fill="#14805e"/>
+<text x="1250" y="573" font-size="24" fill="#142033" font-weight="700">其他类型值</text>
+<text x="1250" y="612" font-size="20" fill="#263b55">Float · 浮点数</text>
+<text x="1250" y="653" font-size="20" fill="#263b55">String · 字符串</text>
+<text x="1250" y="684" font-size="17" fill="#536174">分别使用独立的空间名称</text>
+<path d="M500 353H650" fill="none" stroke="#1d4ed8" stroke-width="3" marker-end="url(#blue)"/>
+<text x="515" y="338" font-size="16" fill="#1d4ed8" font-weight="700">首次保存</text>
+<path d="M500 561H650" fill="none" stroke="#1d4ed8" stroke-width="3" marker-end="url(#blue)"/>
+<text x="515" y="546" font-size="16" fill="#1d4ed8" font-weight="700">获取 / 增减</text>
+<path d="M650 659H500" fill="none" stroke="#14805e" stroke-width="3" marker-end="url(#green)"/>
+<text x="515" y="644" font-size="16" fill="#14805e" font-weight="700">返回新值</text>
+<path d="M1070 353H1220" fill="none" stroke="#1d4ed8" stroke-width="3" marker-end="url(#blue)"/>
+<text x="1085" y="338" font-size="16" fill="#1d4ed8" font-weight="700">创建 / 更新</text>
+<rect x="80" y="757" width="1442" height="90" rx="5" fill="#edf2f7"/>
+<rect x="80" y="757" width="8" height="90" rx="0" fill="#7790ac"/>
+<text x="111" y="793" font-size="18" fill="#263b55" font-weight="700">类型与生命周期</text>
+<text x="111" y="824" font-size="18" fill="#42546c">Variant.of() → db.save() → db.variants()；首次写入确定类型，仅已持久化的 Integer 空间支持 incr()。</text>
+</g></svg>

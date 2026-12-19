@@ -62,10 +62,18 @@ console.log(`数据库存储总量: ${info.totalSpaceUsed}`);
 开发者在客户端可以通过以上的 API 示例，来获取服务器端数据库的指标数据。
 
 
+## 🗺️ 命名空间总览
+
+UrnaDB 提供 Table、Document、Variant 和 Claim 四类数据模型，分别用于结构化记录、对象文档、类型值和分布式锁。下图展示各模型的用途与 SDK 入口：
+
+<img src="/images/namespaces-architecture.png" alt="UrnaDB 四类命名空间的数据模型与 SDK 访问入口总览" width="100%" />
+
 ## 📈 Table 命名空间
 
 > [!TIP]
 > Table 命名空间用于存储结构化数据，其数据组织方式与传统关系型数据库的 Schema 模型最为接近。为了降低开发者的学习和迁移成本，Table 命名空间的 SDK API 采用了与传统关系型数据库 ORM 框架相近的设计，使开发者能够以熟悉的方式完成数据的创建、查询、更新和删除操作。
+
+<img src="/images/table-architecture.png" alt="Table 数据空间架构：客户端条件操作、服务端事务处理与跨表数据访问" width="100%" />
 
 下面是一个创建一个名为 **users** 的 Table 命名空间 API 操作示例：
 
@@ -238,6 +246,8 @@ COMMIT;
 > Document 命名空间的结构类似 MongoDB 中的 Document 结构，其 Document 通常直接映射编程语言中的 class 的一条记录，OOP 面向对象编程中的对象可以直接映射为 Document 记录，类似于传统关系 SQL 数据库中的一组行记录的抽象 Schema 模型。
 
 
+<img src="/images/document-architecture.png" alt="Document 数据空间架构：客户端对象操作、db.save 持久化与具名文档存储" width="100%" />
+
 下面的示例演示如何创建一个名为 **user.profile** 的 Document 对象，并通过 `db.save()` 方法将其保存到数据库中，示例代码如下：
 
 ```javascript
@@ -359,6 +369,8 @@ test("should check if field exists", () => {
 
 > [!TIP]
 > Variant 命名空间用于存储具有动态类型特征的数据，支持 **Integer** 、 **Float** 、**String** 等数据类型，每个 Variant 命名空间的数据类型由首次创建并写入的数据决定，后续写入的数据必须遵循该命名空间已确定的类型。此外 SDK 提供的 Variant 对象还封装了一系列内置方法，例如 `incr()` 方法，可用于执行数值递增操作，简化数据操作流程。
+
+<img src="/images/variant-architecture.png" alt="Variant 数据空间架构：首次写入确定类型、获取已有对象与 Integer 增减操作" width="100%" />
 
 创建一个名为 **page.views** 的 Variant 命名空间，其 **page.views** 里存储的是 Integer 类型，下面是 API 操作示例：
 
